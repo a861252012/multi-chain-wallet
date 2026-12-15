@@ -29,23 +29,23 @@
 
 ## 工具鏈安全更新
 
-本專案建置與完整測試使用 **Go 1.26.10**。Docker 開發、發佈建置、CI 漏洞掃描與部署 smoke probe 固定相同的 `golang:1.26.10-alpine` 多平台 digest；browser CI 從 `go.mod` 取得版本。
+本專案建置與完整測試使用 **Go 1.26.12**。Docker 開發、發佈建置、CI 漏洞掃描與部署 smoke probe 固定相同的 `golang:1.26.12-alpine3.24` 多平台 digest；browser CI 從 `go.mod` 取得版本。
 
-Go 1.26.10 與 1.27.3 都包含 GO-2026-6809 的憑證信任修補，但工具鏈安全版本與專案相容性是兩項檢查。目前測試用的 `cockroachdb/swiss` 依賴 Go runtime internals，其 build constraint 排除 Go 1.27；因此本專案完整測試尚不支援 1.27.3。主機預設可以保留已修補的 1.27.3，執行此專案時選用下列 1.26.10 環境。
+Go 1.26.12 包含 [net/http 安全修補](https://go.dev/doc/devel/release#go1.26.12)。目前測試用的 `cockroachdb/swiss` 依賴 Go runtime internals，其 build constraint 排除 Go 1.27；因此本專案完整測試尚不支援 Go 1.27。無須更改主機的預設工具鏈；執行此專案時選用下列 1.26.12 環境。
 
 ### 本機工具鏈設定
 
 從 repository 根目錄，在要執行專案指令的終端機先執行：
 
 ```sh
-wallet_go_root=$(GOTOOLCHAIN=go1.26.10 go env GOROOT) &&
+wallet_go_root=$(GOTOOLCHAIN=go1.26.12 go env GOROOT) &&
 export PATH="$wallet_go_root/bin:$PATH" GOTOOLCHAIN=local &&
 go version
 ```
 
-輸出必須為 `go version go1.26.10` 加上主機的 OS／架構。首次使用可能下載官方工具鏈；下載失敗時先停止後續指令。設定只作用於目前 shell 與子程序，開新終端機後須重做，不使用 `go env -w` 改全域設定。
+輸出必須為 `go version go1.26.12` 加上主機的 OS／架構。首次使用可能下載官方工具鏈；下載失敗時先停止後續指令。設定只作用於目前 shell 與子程序，開新終端機後須重做，不使用 `go env -w` 改全域設定。
 
-這個 PATH 同時讓 `go`、`gofmt`、Air 的 build command 與 npm 啟動的 Go 子程序使用 1.26.10。瀏覽器 fixture 會設定 `GOTOOLCHAIN=local`，因此不能只設定 `GOTOOLCHAIN=go1.26.10` 而保留原 PATH。已安裝 Air 且已有本機 `.air.toml` 時，可在上述環境執行 `air`；標準啟動方式仍見 [Docker 操作指南](wallet-reference.md#run-with-docker)。
+這個 PATH 同時讓 `go`、`gofmt`、Air 的 build command 與 npm 啟動的 Go 子程序使用 1.26.12。瀏覽器 fixture 會設定 `GOTOOLCHAIN=local`，因此不能只設定 `GOTOOLCHAIN=go1.26.12` 而保留原 PATH。已安裝 Air 且已有本機 `.air.toml` 時，可在上述環境執行 `air`；標準啟動方式仍見 [Docker 操作指南](wallet-reference.md#run-with-docker)。
 
 ### 本機驗證指令
 
