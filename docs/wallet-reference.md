@@ -56,7 +56,7 @@ See [button acceptance evidence and limits](test-faucet-2026-09-15.md).
 
 ## Local Go commands
 
-Before running native `go`, `gofmt`, Air or `scripts/send_and_verify.sh` commands in this guide, complete the [Go 1.26.10 shell setup](go-style.md#本機工具鏈設定) in the same terminal. This also selects the correct Go for browser-test subprocesses. Docker commands use their pinned toolchain and do not require this host setup.
+Before running native `go`, `gofmt`, Air or `scripts/send_and_verify.sh` commands in this guide, complete the [Go 1.26.12 shell setup](go-style.md#本機工具鏈設定) in the same terminal. This also selects the correct Go for browser-test subprocesses. Docker commands use their pinned toolchain and do not require this host setup.
 
 ## Historical transaction evidence
 

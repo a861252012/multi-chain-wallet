@@ -14,7 +14,7 @@
 
 [本機啟動](docs/wallet-reference.md#run-with-docker) · [架構](docs/architecture.md) · [交易復原驗證](docs/demo-script.md) · [Go 風格與檢查](docs/go-style.md) · [驗收證據](docs/evidence/README.md)
 
-本專案建置及測試使用 **Go 1.26.10**。執行本機 Go 或瀏覽器測試前，先完成[工具鏈設定](docs/go-style.md#本機工具鏈設定)；Go 1.27.3 雖已修補安全問題，目前完整測試仍未支援。
+本專案建置及測試使用 **Go 1.26.12**。執行本機 Go 或瀏覽器測試前，先完成[工具鏈設定](docs/go-style.md#本機工具鏈設定)；完整測試目前未支援 Go 1.27。
 
 在專案根目錄執行 `bash scripts/check-recovery.sh`，需安裝 Go 和支援 `-race` 的 C 編譯器。首次執行可能會下載 Go 1.26.10 和相依套件。三項本機模擬 RPC 測試都要通過：同一報價並行送出只廣播一次、廣播前已寫入簽署內容、服務重啟後重試沿用相同內容。不必設定錢包、提供 RPC 憑證或準備測試幣。
 

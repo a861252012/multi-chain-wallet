@@ -14,7 +14,7 @@
 
 [本地启动](docs/wallet-reference.md#run-with-docker) · [架构](docs/architecture.md) · [交易恢复验证](docs/demo-script.md) · [Go 风格与检查](docs/go-style.md) · [验收证据](docs/evidence/README.md)
 
-本项目构建与测试使用 **Go 1.26.10**。运行本地 Go 或浏览器测试前，先完成[工具链设置](docs/go-style.md#本機工具鏈設定)；Go 1.27.3 虽已修补安全问题，目前完整测试仍不支持。
+本项目构建与测试使用 **Go 1.26.12**。运行本地 Go 或浏览器测试前，先完成[工具链设置](docs/go-style.md#本機工具鏈設定)；完整测试目前不支持 Go 1.27。
 
 在项目根目录运行 `bash scripts/check-recovery.sh`，需安装 Go 和支持 `-race` 的 C 编译器。首次运行可能会下载 Go 1.26.10 和依赖包。三项本地模拟 RPC 测试都要通过：同一报价并发提交只广播一次、广播前已写入签名数据、服务重启后重试复用原签名数据。无需配置钱包、提供 RPC 凭证或准备测试币。
 

@@ -40,7 +40,7 @@ jobs:
       - run: npm ci --ignore-scripts --prefix contracts
       - run: npm run check --prefix contracts
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Supported by the locked Playwright version.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -136,7 +136,7 @@ jobs:
   live:
     needs: publish
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEMO_DEPLOY_ENABLED == 'true' && vars.DEMO_DEPLOY_REPOSITORY == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Supported by the locked Playwright version.
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -172,5 +172,5 @@ jobs:
       - name: Check reachable known Go vulnerabilities
         run: |
           docker run --rm -v "$PWD:/src:ro" -w /src \
-            golang:1.26.10-alpine@sha256:5cb67f19c5e7994dcb80c074f7cfca8aeeada45bbdca035f73df269cefdcce61 \
+            golang:1.26.12-alpine3.24@sha256:331a6c8bb44067c328e5bf9b1dece056b1583432ece8f14fd160166c12fc98ef \
             sh -c 'go install golang.org/x/vuln/cmd/govulncheck@v1.8.0 && govulncheck ./cmd/... ./internal/...'
