@@ -172,5 +172,5 @@ jobs:
       - name: Check reachable known Go vulnerabilities
         run: |
           docker run --rm -v "$PWD:/src:ro" -w /src \
-            golang:1.26.10-alpine@sha256:5cb67f19c5e7994dcb80c074f7cfca8aeeada45bbdca035f73df269cefdcce61 \
+            golang:1.26.12-alpine3.24@sha256:331a6c8bb44067c328e5bf9b1dece056b1583432ece8f14fd160166c12fc98ef \
             sh -c 'go install golang.org/x/vuln/cmd/govulncheck@v1.8.0 && govulncheck ./cmd/... ./internal/...'
