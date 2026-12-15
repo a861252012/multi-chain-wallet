@@ -16,7 +16,7 @@ A multi-chain wallet built with Go for EVM, Solana and TRON. The demo runs on te
 
 Build and test this project with **Go 1.26.12**. Follow the [local toolchain setup](docs/go-style.md#本機工具鏈設定) before running native Go or browser tests; Go 1.27 is not supported by the current full test suite.
 
-From the repo root, run `bash scripts/check-recovery.sh` with Go and a C compiler for `-race`. The first run may download Go 1.26.10 and modules. Three local mock RPC tests must pass: concurrent sends broadcast once per quote, signed bytes reach the journal before broadcast, and retries after a service restart reuse those bytes. No wallet setup, RPC credentials or testnet funds required.
+From the repo root, run `bash scripts/check-recovery.sh` with Go and a C compiler for `-race`. The first run may download the toolchain declared in `go.mod` and modules. Three local mock RPC tests must pass: concurrent sends broadcast once per quote, signed bytes reach the journal before broadcast, and retries after a service restart reuse those bytes. No wallet setup, RPC credentials or testnet funds required.
 
 ## Features
 
